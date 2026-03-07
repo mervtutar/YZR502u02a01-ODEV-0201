@@ -1,17 +1,7 @@
 """
 ÖDEV0201 – 3-DoF RRR Planar Robot Kolu
-Denavit-Hartenberg, İleri Kinematik, Ters Kinematik,
-Jakobiyen / Singülerlik, Çalışma Alanı Analizi
-
-Yazar  : [Öğrenci Adı Soyadı]
-Tarih  : 2026
-
-Robot  : RRR (Revolute-Revolute-Revolute) – Planar
-Düzlem : XY  (pz ≡ 0)
 L1=0.5 m  |  L2=0.4 m  |  L3=0.3 m
 qᵢ ∈ [−π, π]  rad
-
-Denklem numaraları rapordaki sıraya göre verilmiştir.
 """
 
 import numpy as np
@@ -21,9 +11,9 @@ from matplotlib.patches import Arc
 import warnings
 warnings.filterwarnings("ignore")
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # Robot Parametreleri
-# ─────────────────────────────────────────────────────────────────────────────
+
 L1 = 0.5   # Bağlantı 1 uzunluğu (m)
 L2 = 0.4   # Bağlantı 2 uzunluğu (m)
 L3 = 0.3   # Bağlantı 3 uzunluğu (m)
@@ -31,9 +21,9 @@ L3 = 0.3   # Bağlantı 3 uzunluğu (m)
 Q_MIN = -np.pi   # Mafsal alt limiti (rad)
 Q_MAX =  np.pi   # Mafsal üst limiti (rad)
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # DH Dönüşüm Matrisi
-# ─────────────────────────────────────────────────────────────────────────────
+
 def dh_transform(a, alpha, d, theta):
     """
     Standart DH homojen dönüşüm matrisi Ai  (Denklem 1).
@@ -54,9 +44,9 @@ def dh_transform(a, alpha, d, theta):
     ], dtype=float)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # Ileri Kinematik (FK)
-# ─────────────────────────────────────────────────────────────────────────────
+
 def fk(q):
     """
     DH zinciri ile ileri kinematik: T03 = A1*A2*A3  (Denklem 6).
@@ -97,9 +87,9 @@ def fk_closed_form(q):
     return np.array([px, py, 0.0]), R
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # Ters Kinematik (IK) – Analitik
-# ─────────────────────────────────────────────────────────────────────────────
+
 def ik(x, y, phi):
     """
     RRR planar kol icin analitik IK  (Denklemler 11-17).
@@ -143,9 +133,9 @@ def ik_scan(x, y, n_phi=720):
     return found
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # Jakobiyen ve Singulerlik
-# ─────────────────────────────────────────────────────────────────────────────
+
 def jacobian(q):
     """
     Geometrik Jakobiyen matrisi J (3x3)  (Denklem 19).
@@ -168,9 +158,9 @@ def jacobian(q):
     ], dtype=float)
 
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # Gorsellestirme Fonksiyonlari
-# ─────────────────────────────────────────────────────────────────────────────
+
 def plot_arm_config(q, filename="sekil1_kol_konfigurasyonu.png"):
     """Sekil 1 - Kol konfigurasyonu (q=[0, pi/4, pi/2])."""
     q1, q2, q3 = q
